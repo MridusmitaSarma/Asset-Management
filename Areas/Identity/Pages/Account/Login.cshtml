@@ -1,0 +1,88 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        height: 100vh;
+    }
+
+    .login-container {
+        height: 80vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .login-card {
+        background: rgba(255,255,255,0.08);
+        backdrop-filter: blur(12px);
+        padding: 40px;
+        border-radius: 20px;
+        width: 350px;
+        color: white;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+
+    .form-control {
+        background: rgba(255,255,255,0.15);
+        border: none;
+        color: white;
+    }
+
+    .form-control::placeholder {
+        color: #ccc;
+    }
+
+    .btn-gradient {
+        background: linear-gradient(90deg, #7c3aed, #06b6d4);
+        border: none;
+        color: white;
+        font-weight: bold;
+    }
+
+    .btn-gradient:hover {
+        opacity: 0.9;
+    }
+</style>
+
+<div class="login-container">
+    <div class="login-card">
+
+        <h3 class="text-center mb-4">Sign In</h3>
+
+        <form method="post">
+
+            <div class="mb-3">
+                <input asp-for="Input.Email" class="form-control" placeholder="Email" />
+            </div>
+
+            <div class="mb-3">
+                <input asp-for="Input.Password" class="form-control" placeholder="Password" />
+            </div>
+
+            <div class="mb-3 form-check text-light">
+                <input asp-for="Input.RememberMe" class="form-check-input" />
+                <label class="form-check-label">Remember me</label>
+            </div>
+
+            <button type="submit" class="btn btn-gradient w-100">
+                Login
+            </button>
+
+            <div class="text-center mt-3">
+                <a asp-page="./Register" class="text-light">Create Account</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
