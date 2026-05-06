@@ -1,13 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
+using System.ComponentModel.DataAnnotations;
 
-namespace ITAssetManagement.Areas.Identity.Data;
-
-// Add profile data for application users by adding properties to the ITAssetManagementUser class
-public class ITAssetManagementUser : IdentityUser
+namespace ITAssetManagement.Areas.Identity.Data
 {
-}
+    public class ITAssetManagementUser : IdentityUser
+    {
+        [PersonalData]
+        [StringLength(50)]
+        public string? Emp_Id { get; set; }
 
+        [PersonalData]
+        [StringLength(100)]
+        public string? Emp_Name { get; set; }
+
+        [PersonalData]
+        [StringLength(50)]
+        public string? Department { get; set; }
+    }
+}

@@ -1,0 +1,46 @@
+﻿@{
+    ViewData["Title"] = "Manage Users";
+    var users = ViewBag.Users as List<dynamic>;
+}
+
+<div class="container mt-4">
+    <div class="glass-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="mb-0">All Users</h3>
+            <a href="/Admin/AddUser" class="btn btn-custom">+ Add New User</a>
+        </div>
+
+        @if (users == null || !users.Any())
+        {
+            <p class="text-muted">No users found.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var u in users)
+                        {
+                            <tr>
+                                <td>@u.Emp_Id</td>
+                                <td>@u.Emp_Name</td>
+                                <td>@u.Email</td>
+                                <td>@u.Department</td>
+                                <td><span class="badge bg-primary">@u.Roles</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

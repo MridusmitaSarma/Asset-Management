@@ -57,6 +57,7 @@ C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\Microsoft.VisualStudio.Web.CodeGeneration.Templating.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\Microsoft.VisualStudio.Web.CodeGeneration.Utils.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\Microsoft.VisualStudio.Web.CodeGenerators.Mvc.dll
+C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\Microsoft.Win32.SystemEvents.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\Mono.TextTemplating.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\Newtonsoft.Json.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\NuGet.Common.dll
@@ -68,6 +69,7 @@ C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\NuGet.ProjectModel.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\NuGet.Protocol.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\NuGet.Versioning.dll
+C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\QRCoder.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\SQLitePCLRaw.batteries_v2.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\SQLitePCLRaw.core.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\SQLitePCLRaw.provider.e_sqlite3.dll
@@ -79,6 +81,7 @@ C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\System.Composition.Runtime.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\System.Composition.TypedParts.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\System.Configuration.ConfigurationManager.dll
+C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\System.Drawing.Common.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\System.IdentityModel.Tokens.Jwt.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\System.Memory.Data.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\System.Reflection.MetadataLoadContext.dll
@@ -253,6 +256,7 @@ C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\runtimes\win\lib\net6.0\Microsoft.Win32.SystemEvents.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\runtimes\browser-wasm\nativeassets\net9.0\e_sqlite3.a
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\runtimes\linux-arm\native\libe_sqlite3.so
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\runtimes\linux-arm64\native\libe_sqlite3.so
@@ -276,6 +280,8 @@ C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\runtimes\win-arm64\native\e_sqlite3.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\runtimes\win-x64\native\e_sqlite3.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\runtimes\win-x86\native\e_sqlite3.dll
+C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\runtimes\unix\lib\net6.0\System.Drawing.Common.dll
+C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\runtimes\win\lib\net6.0\System.Drawing.Common.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\obj\Debug\net10.0\ITAssetManagement.csproj.AssemblyReference.cache
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\obj\Debug\net10.0\rpswa.dswa.cache.json
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\obj\Debug\net10.0\ITAssetManagement.GeneratedMSBuildEditorConfig.editorconfig
@@ -286,6 +292,7 @@ C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\obj\Debug\net10.
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\obj\Debug\net10.0\ITAssetManagement.MvcApplicationPartsAssemblyInfo.cache
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\obj\Debug\net10.0\ITAssetManagement.RazorAssemblyInfo.cache
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\obj\Debug\net10.0\ITAssetManagement.RazorAssemblyInfo.cs
+C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\obj\Debug\net10.0\ITAssetManagement.sourcelink.json
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\obj\Debug\net10.0\rjimswa.dswa.cache.json
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json

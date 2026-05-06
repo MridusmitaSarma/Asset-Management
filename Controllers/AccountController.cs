@@ -1,14 +1,15 @@
-﻿using ITAssetManagement.Models;
+﻿using ITAssetManagement.Areas.Identity.Data;
+using ITAssetManagement.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 public class AccountController : Controller
 {
-    private readonly SignInManager<ApplicationUser> _signInManager;
-    private readonly UserManager<ApplicationUser> _userManager;
+    private readonly SignInManager<ITAssetManagementUser> _signInManager;
+    private readonly UserManager<ITAssetManagementUser> _userManager;
 
-    public AccountController(SignInManager<ApplicationUser> signInManager,
-                             UserManager<ApplicationUser> userManager)
+    public AccountController(SignInManager<ITAssetManagementUser> signInManager,
+                             UserManager<ITAssetManagementUser> userManager)
     {
         _signInManager = signInManager;
         _userManager = userManager;
@@ -30,7 +31,7 @@ public class AccountController : Controller
     [HttpPost]
     public async Task<IActionResult> Register(string username, string password, string role)
     {
-        var user = new ApplicationUser { UserName = username };
+        var user = new ITAssetManagementUser { UserName = username };
 
         var result = await _userManager.CreateAsync(user, password);
 

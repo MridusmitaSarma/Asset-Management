@@ -1,21 +1,39 @@
-﻿
+﻿@model IEnumerable<ITAssetManagement.Models.Complaint>
 
 <div class="container mt-4">
     <div class="glass-card">
         <h3>Resolved Complaints</h3>
-
-        <table class="table">
-            <tr>
-                <th>ID</th>
-                <th>Asset</th>
-                <th>Status</th>
-            </tr>
-
-            <tr>
-                <td>C102</td>
-                <td>A124</td>
-                <td class="text-success">Resolved</td>
-            </tr>
-        </table>
+        @if (!Model.Any())
+        {
+            <p class="text-muted">No resolved complaints.</p>
+        }
+        else
+        {
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Complaint ID</th>
+                        <th>Asset ID</th>
+                        <th>Employee ID</th>
+                        <th>Description</th>
+                        <th>Created</th>
+                        <th>Resolved</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var c in Model)
+                    {
+                        <tr>
+                            <td>@c.ComplaintID</td>
+                            <td>@c.AssetID</td>
+                            <td>@c.EmpID</td>
+                            <td>@c.Description</td>
+                            <td>@c.CreatedAt.ToString("dd-MMM-yyyy")</td>
+                            <td>@(c.ResolvedAt?.ToString("dd-MMM-yyyy") ?? "-")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
     </div>
 </div>

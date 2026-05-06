@@ -1,26 +1,76 @@
-﻿<div class="container mt-5">
+﻿@model IEnumerable<ITAssetManagement.Models.Asset>
 
-    <div class="glass-card p-4">
-        <h3 class="mb-3">All Assets</h3>
+<div class="container mt-4">
+    <div class="glass-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="mb-0">All Assets</h3>
+            <span class="text-muted">@ViewBag.ResultCount asset(s) found</span>
+        </div>
 
-        <table class="table table-hover">
-            <thead>
-                <tr>
-                    <th>Asset ID</th>
-                    <th>Department</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
+        <!-- Search Bar -->
+        <form method="get" asp-action="Assets" class="mb-4">
+            <div class="input-group">
+                <input type="text"
+                       name="searchTerm"
+                       value="@ViewBag.SearchTerm"
+                       class="form-control"
+                       placeholder="Search by Asset ID, Department, Custodian, MAC, SAP ID, Make..." />
+                <button type="submit" class="btn btn-custom">Search</button>
+                @if (!string.IsNullOrEmpty(ViewBag.SearchTerm as string))
+                {
+                    <a href="/Admin/Assets" class="btn btn-outline-secondary">Clear</a>
+                }
+            </div>
+        </form>
 
-            <tbody>
-                <tr>
-                    <td>A123</td>
-                    <td>IT</td>
-                    <td class="text-success">Active</td>
-                </tr>
-            </tbody>
-        </table>
-
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info text-center">
+                @if (!string.IsNullOrEmpty(ViewBag.SearchTerm as string))
+                {
+                    <span>No assets match "<strong>@ViewBag.SearchTerm</strong>". Try a different search term.</span>
+                }
+                else
+                {
+                    <span>No assets found in the database.</span>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Sl No</th>
+                            <th>Department</th>
+                            <th>Custodian</th>
+                            <th>PC Asset ID</th>
+                            <th>MAC Address</th>
+                            <th>CPU SAP ID</th>
+                            <th>DOI</th>
+                            <th>Make</th>
+                            <th>Monitor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var a in Model)
+                        {
+                            <tr>
+                                <td><a href="/Asset/Details/@a.Sl_No">@a.Sl_No</a></td>
+                                <td>@a.DEPT</td>
+                                <td>@a.AssetCustodian</td>
+                                <td>@a.PC_ASSET_ID</td>
+                                <td>@a.MAC_Address</td>
+                                <td>@a.SAP_asset_ID_of_CPU_AIO</td>
+                                <td>@a.DOI</td>
+                                <td>@a.MAKE</td>
+                                <td>@a.MONITOR</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
     </div>
-
 </div>

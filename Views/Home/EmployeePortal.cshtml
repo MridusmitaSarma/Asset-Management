@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Employee Portal";
+}
+
+<div class="container mt-5">
+    <div class="glass-card text-center mb-4">
+        <h2 class="mb-3">Welcome, @User.Identity?.Name</h2>
+        <p class="text-muted mb-4">
+            To view your asset details and raise a complaint, please scan the QR code on your assigned device,
+            or enter the asset ID below.
+        </p>
+
+        <form asp-controller="Asset" asp-action="Details" method="get" class="d-flex justify-content-center gap-2 mb-3">
+            <input type="number" name="id" class="form-control" style="max-width:200px;" placeholder="Asset Sl No" required />
+            <button type="submit" class="btn btn-custom">View Asset</button>
+        </form>
+
+        <form asp-area="Identity" asp-page="/Account/Logout" method="post" class="d-inline">
+            <button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
+        </form>
+    </div>
+</div>

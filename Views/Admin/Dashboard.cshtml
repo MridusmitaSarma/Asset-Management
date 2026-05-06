@@ -2,14 +2,19 @@
 
     <h2 class="mb-4 fw-bold">Admin Dashboard</h2>
 
+    <div class="mt-5 mb-3 d-flex flex-wrap gap-3">
+        <a href="/Admin/AddUser" class="btn btn-custom">+ Add New User</a>
+        <a href="/Admin/ManageUsers" class="btn btn-outline-primary">Manage Users</a>
+    </div>
+
     <div class="row g-4">
 
         <!-- Total Assets -->
         <div class="col-12 col-md-6 col-lg-4">
             <a href="/Admin/Assets" class="text-decoration-none">
-                <div class="glass-card text-center p-4">
-                    <h5 class="text-muted">Total Assets</h5>
-                    <h1 class="text-primary fw-bold">120</h1>
+                <div class="glass-card text-center">
+                    <h4>Total Assets</h4>
+                    <h2 class="text-primary fw-bold">@ViewBag.TotalAssets</h2>
                 </div>
             </a>
         </div>
@@ -17,9 +22,9 @@
         <!-- Active Complaints -->
         <div class="col-12 col-md-6 col-lg-4">
             <a href="/Admin/ActiveComplaints" class="text-decoration-none">
-                <div class="glass-card text-center p-4">
-                    <h5 class="text-muted">Active Complaints</h5>
-                    <h1 class="text-warning fw-bold">15</h1>
+                <div class="glass-card text-center">
+                    <h4>Active Complaints</h4>
+                    <h2 class="text-warning fw-bold">@ViewBag.ActiveComplaints</h2>
                 </div>
             </a>
         </div>
@@ -27,9 +32,9 @@
         <!-- Resolved -->
         <div class="col-12 col-md-6 col-lg-4">
             <a href="/Admin/ResolvedComplaints" class="text-decoration-none">
-                <div class="glass-card text-center p-4">
-                    <h5 class="text-muted">Resolved</h5>
-                    <h1 class="text-success fw-bold">80</h1>
+                <div class="glass-card text-center">
+                    <h4>Resolved</h4>
+                    <h2 class="text-success fw-bold">@ViewBag.Resolved</h2>
                 </div>
             </a>
         </div>
@@ -37,12 +42,35 @@
     </div>
 
     <!-- Notifications -->
-    <div class="glass-card mt-5">
-        <h4>Notifications</h4>
-        <ul>
-            <li>Complaint C101 raised</li>
-            <li>Complaint C100 resolved</li>
-        </ul>
+    <div class="glass-card mt-4">
+        <h4 class="mb-3">Notification</h4>
+        @{
+            var recent = ViewBag.RecentComplaints as List<ITAssetManagement.Models.Complaint>;
+        }
+        @if (recent == null || !recent.Any())
+        {
+            <p class="text-muted">No recent activity.</p>
+        }
+        else
+        {
+            <ul class="list-unstyled">
+                @foreach (var c in recent)
+                {
+                    <li class="mb-2">
+                        @if (c.Status == "Resolved")
+                        {
+                            <span class="badge bg-success">Resolved</span>
+                            <span class="ms-2">Complaint #@c.ComplaintID for Asset @c.AssetID resolved on @c.ResolvedAt?.ToString("dd-MMM HH:mm")</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning">Pending</span>
+                            <span class="ms-2">Complaint #@c.ComplaintID raised for Asset @c.AssetID on @c.CreatedAt.ToString("dd-MMM HH:mm")</span>
+                        }
+                    </li>
+                }
+            </ul>
+        }
     </div>
 
 </div>

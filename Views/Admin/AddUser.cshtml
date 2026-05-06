@@ -1,0 +1,55 @@
+﻿@{
+    ViewData["Title"] = "Add New User";
+}
+
+<div class="container mt-4">
+    <div class="glass-card col-md-6 mx-auto">
+        <h3 class="mb-3">Add New User</h3>
+        <p class="text-muted small">Create an account for an admin or employee. They can log in immediately and should change their password on first use.</p>
+
+        @if (ViewBag.Success != null)
+        {
+            <div class="alert alert-success">@ViewBag.Success</div>
+        }
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">@ViewBag.Error</div>
+        }
+
+        <form method="post" asp-action="AddUser">
+            <div class="mb-2">
+                <label class="form-label">Employee ID <span class="text-danger">*</span></label>
+                <input name="empId" class="form-control" required placeholder="e.g., EMP00123" />
+            </div>
+            <div class="mb-2">
+                <label class="form-label">Employee Name <span class="text-danger">*</span></label>
+                <input name="empName" class="form-control" required placeholder="e.g., Rajesh Kumar" />
+            </div>
+            <div class="mb-2">
+                <label class="form-label">Email <span class="text-danger">*</span></label>
+                <input name="email" type="email" class="form-control" required placeholder="rajesh.kumar@powergrid.in" />
+            </div>
+            <div class="mb-2">
+                <label class="form-label">Department <span class="text-danger">*</span></label>
+                <input name="department" class="form-control" required placeholder="e.g., IT, Operations, Finance" />
+            </div>
+            <div class="mb-2">
+                <label class="form-label">Role <span class="text-danger">*</span></label>
+                <select name="role" class="form-control" required>
+                    <option value="User">User (Employee)</option>
+                    <option value="Admin">Admin</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Temporary Password <span class="text-danger">*</span></label>
+                <input name="tempPassword" type="text" class="form-control" required placeholder="Min 6 chars, 1 uppercase, 1 digit, 1 symbol" />
+                <small class="text-muted">User should change this after first login.</small>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-custom">Create User</button>
+                <a href="/Admin/ManageUsers" class="btn btn-outline-secondary">View All Users</a>
+                <a href="/Admin/Dashboard" class="btn btn-outline-secondary">Back to Dashboard</a>
+            </div>
+        </form>
+    </div>
+</div>

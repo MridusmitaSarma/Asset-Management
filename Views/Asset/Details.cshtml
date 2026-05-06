@@ -1,79 +1,104 @@
-﻿<div class="glass-card">
-    <h3>Asset Details</h3>
+﻿@model ITAssetManagement.Models.Asset
 
-    <p><b>Asset ID:</b> A123</p>
-    <p><b>Department:</b> IT</p>
-    <p><b>Status:</b> Active</p>
-</div>
+@{
+    ViewData["Title"] = "Asset Details";
+}
 
-<div class="glass-card mt-3">
-    <h4>Past Issues</h4>
-
-    <ul>
-        <li>Battery Issue - Resolved</li>
-        <li>Screen Issue - Pending</li>
-    </ul>
-</div>
 <div class="container mt-4">
-
-    <!-- Asset Info -->
+    <!-- Asset Information -->
     <div class="glass-card mb-4">
         <h3 class="mb-3">Asset Information</h3>
-
         <div class="row">
             <div class="col-md-6">
-                <p><b>Asset ID:</b> A123</p>
-                <p><b>SAP ID:</b> SAP456</p>
-                <p><b>Department:</b> IT</p>
+                <p><strong>Sl No:</strong> @Model.Sl_No</p>
+                <p><strong>Department:</strong> @Model.DEPT</p>
+                <p><strong>Custodian:</strong> @Model.AssetCustodian</p>
+                <p><strong>PC Asset ID:</strong> @Model.PC_ASSET_ID</p>
+                <p><strong>SAP Asset ID (CPU):</strong> @Model.SAP_asset_ID_of_CPU_AIO</p>
             </div>
-
             <div class="col-md-6">
-                <p><b>MAC Address:</b> 00:1B:44:11:3A:B7</p>
-                <p><b>Date of Issue:</b> 01-Jan-2024</p>
-                <p><b>Status:</b> <span class="text-success">Active</span></p>
+                <p><strong>MAC Address:</strong> @Model.MAC_Address</p>
+                <p><strong>Make:</strong> @Model.MAKE</p>
+                <p><strong>Monitor:</strong> @Model.MONITOR</p>
+                <p><strong>Date of Issue:</strong> @Model.DOI</p>
+                <p><strong>Monitor SAP ID:</strong> @Model.SAP_asset_ID_of_Monitor</p>
             </div>
         </div>
     </div>
 
-    <!-- Current Complaint Status -->
+    <!-- QR Code (Admin only) -->
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="glass-card mb-4 text-center">
+            <h4 class="mb-3">Asset QR Code</h4>
+            <img src="/Asset/QR/@Model.Sl_No" alt="Asset QR" style="max-width: 200px; border: 1px solid #ddd; padding: 10px; background: white;" />
+            <p class="text-muted mt-2 small">Print and attach this QR code to the device. Employees can scan to view details and raise complaints.</p>
+            <a href="/Asset/QR/@Model.Sl_No" download="Asset_@(Model.Sl_No).png" class="btn btn-outline-primary btn-sm">Download QR</a>
+        </div>
+    }
+
+    <!-- Past Complaints -->
     <div class="glass-card mb-4">
-        <h4>Current Complaint Status</h4>
-        <p>Status: <span class="text-warning">Pending</span></p>
-        <p>Description: Screen flickering issue</p>
+        <h4 class="mb-3">Complaint History</h4>
+        @if (Model.Complaints == null || !Model.Complaints.Any())
+        {
+            <p class="text-muted">No complaints raised for this asset yet.</p>
+        }
+        else
+        {
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Complaint ID</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th>Resolved</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var c in Model.Complaints.OrderByDescending(x => x.CreatedAt))
+                    {
+                        <tr>
+                            <td>@c.ComplaintID</td>
+                            <td>@c.Description</td>
+                            <td>
+                                <span class="badge @(c.Status == "Pending" ? "bg-warning" : "bg-success")">@c.Status</span>
+                            </td>
+                            <td>@c.CreatedAt.ToString("dd-MMM-yyyy HH:mm")</td>
+                            <td>@(c.ResolvedAt?.ToString("dd-MMM-yyyy HH:mm") ?? "-")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
     </div>
 
-    <!-- Past Issues -->
-    <div class="glass-card mb-4">
-        <h4>Past Issues</h4>
+    <!-- Raise Complaint (Users only) -->
+    @if (User.IsInRole("User"))
+    {
+        <div class="glass-card">
+            <h4 class="mb-3">Raise a Complaint</h4>
+            
+            @if (TempData["ComplaintSuccess"] != null)
+            {
+                <div class="alert alert-success">@TempData["ComplaintSuccess"]</div>
+            }
+            @if (TempData["ComplaintError"] != null)
+            {
+                <div class="alert alert-danger">@TempData["ComplaintError"]</div>
+            }
 
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>Date</th>
-                    <th>Description</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>10-Jan-2024</td>
-                    <td>Battery issue</td>
-                    <td class="text-success">Resolved</td>
-                </tr>
-                <tr>
-                    <td>05-Feb-2024</td>
-                    <td>Keyboard issue</td>
-                    <td class="text-success">Resolved</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <!-- Raise Complaint -->
-    <div class="glass-card">
-        <h4>Raise Complaint</h4>
-
-        <textarea class="form-control mb-3" placeholder="Describe the issue..."></textarea>
-
-        <button class="btn btn-custom">Submit Complaint</button>
-    </div>
+            <form asp-controller="Complaint" asp-action="Raise" method="post">
+                <input type="hidden" name="assetId" value="@Model.Sl_No" />
+                <div class="mb-3">
+                    <label class="form-label">Describe the issue <span class="text-danger">*</span></label>
+                    <textarea name="description" class="form-control" rows="4" required maxlength="1000"
+                              title="Please describe the issue in detail before submitting"
+                              placeholder="e.g., Battery not charging, screen flickering..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-custom">Submit Complaint</button>
+            </form>
+        </div>
+    }
+</div>

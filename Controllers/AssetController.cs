@@ -1,34 +1,48 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.EntityFrameworkCore;
 using ITAssetManagement.Data;
-using System.Linq;
+using QRCoder;
 
-[Authorize(Roles = "User,Admin")] 
-public class AssetController : Controller
+namespace ITAssetManagement.Controllers
 {
-    private readonly ApplicationDbContext _context;
-
-    public AssetController(ApplicationDbContext context)
+    [Authorize(Roles = "User,Admin")]
+    public class AssetController : Controller
     {
-        _context = context;
-    }
+        private readonly ApplicationDbContext _context;
 
-    public IActionResult Details(int assetId)
-    {
-        var asset = _context.Assets
-            .FirstOrDefault(a => a.AssetID == assetId);
-
-        if (asset == null)
+        public AssetController(ApplicationDbContext context)
         {
-            return NotFound();
+            _context = context;
         }
 
-        return View(asset);
-    }
+        public async Task<IActionResult> Details(int id)
+        {
+            var asset = await _context.Assets
+                .Include(a => a.Complaints)
+                .FirstOrDefaultAsync(a => a.Sl_No == id);
 
-    public IActionResult TestDB()
-    {
-        var data = _context.Assets.ToList();
-        return View(data);
+            if (asset == null)
+            {
+                return NotFound();
+            }
+
+            return View(asset);
+        }
+
+        // Generates a QR code as PNG image for the given asset
+        [AllowAnonymous]
+        public IActionResult QR(int id)
+        {
+            // The QR encodes a URL to this asset's details page
+            var url = $"{Request.Scheme}://{Request.Host}/Asset/Details/{id}";
+
+            using var qrGenerator = new QRCodeGenerator();
+            using var qrCodeData = qrGenerator.CreateQrCode(url, QRCodeGenerator.ECCLevel.Q);
+            using var qrCode = new PngByteQRCode(qrCodeData);
+            var qrBytes = qrCode.GetGraphic(20);
+
+            return File(qrBytes, "image/png");
+        }
     }
 }

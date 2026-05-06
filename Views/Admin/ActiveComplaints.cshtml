@@ -1,20 +1,57 @@
-﻿
+﻿@model IEnumerable<ITAssetManagement.Models.Complaint>
+
 <div class="container mt-4">
     <div class="glass-card">
-        <h3>Active Complaints</h3>
+        <h3 class="mb-3">Active Complaints</h3>
 
-        <table class="table">
-            <tr>
-                <th>ID</th>
-                <th>Asset</th>
-                <th>Status</th>
-            </tr>
+        @if (TempData["ResolveSuccess"] != null)
+        {
+            <div class="alert alert-success">@TempData["ResolveSuccess"]</div>
+        }
 
-            <tr>
-                <td>C101</td>
-                <td>A123</td>
-                <td class="text-warning">Pending</td>
-            </tr>
-        </table>
+        @if (!Model.Any())
+        {
+            <p class="text-muted">No active complaints. All caught up! 🎉</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Complaint ID</th>
+                            <th>Asset ID</th>
+                            <th>Employee ID</th>
+                            <th>Description</th>
+                            <th>Created</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var c in Model)
+                        {
+                            <tr>
+                                <td>@c.ComplaintID</td>
+                                <td>
+                                    <a href="/Asset/Details/@c.AssetID">@c.AssetID</a>
+                                </td>
+                                <td>@c.EmpID</td>
+                                <td>@c.Description</td>
+                                <td>@c.CreatedAt.ToString("dd-MMM-yyyy HH:mm")</td>
+                                <td>
+                                    <form asp-controller="Complaint" asp-action="Resolve" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@c.ComplaintID" />
+                                        <button type="submit" class="btn btn-success btn-sm"
+                                                onclick="return confirm('Mark this complaint as resolved?')">
+                                            Mark Resolved
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
     </div>
 </div>
