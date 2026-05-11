@@ -21,5 +21,114 @@
 
     @RenderSection("Scripts", required: false)
 
+    <!-- Real-time Notification Toast Container -->
+<div id="notificationContainer" style="position: fixed; top: 80px; right: 20px; z-index: 9999; max-width: 350px;"></div>
+
+<!-- Notification Bell Badge (only shown for admins) -->
+@if (User.Identity?.IsAuthenticated == true && User.IsInRole("Admin"))
+{
+    <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@latest/dist/browser/signalr.min.js"></script>
+    <script>
+        // Connect to SignalR hub
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/notificationHub")
+            .withAutomaticReconnect()
+            .build();
+
+        // Show toast notification
+        function showToast(title, message, type) {
+            const colors = {
+                'new': { bg: '#dbeafe', border: '#2563eb', icon: '🔔' },
+                'resolved': { bg: '#d1fae5', border: '#10b981', icon: '✓' }
+            };
+            const c = colors[type] || colors.new;
+            
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                background: ${c.bg};
+                border-left: 4px solid ${c.border};
+                padding: 14px 18px;
+                margin-bottom: 10px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                font-family: 'Segoe UI', sans-serif;
+                animation: slideIn 0.3s ease-out;
+                cursor: pointer;
+            `;
+            toast.innerHTML = `
+                <div style="font-weight: 600; color: #0F172A; margin-bottom: 4px;">
+                    ${c.icon} ${title}
+                </div>
+                <div style="font-size: 13px; color: #475569;">${message}</div>
+            `;
+            toast.onclick = function() { this.remove(); };
+            
+            document.getElementById('notificationContainer').appendChild(toast);
+            
+            // Auto-dismiss after 6 seconds
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.4s';
+                setTimeout(() => toast.remove(), 400);
+            }, 6000);
+        }
+
+        // Listen for new complaints
+        connection.on("NewComplaint", function (data) {
+            showToast(
+                `New Complaint #${data.complaintId}`,
+                `${data.empName} reported: "${data.description}" on Asset #${data.assetId} at ${data.createdAt}`,
+                'new'
+            );
+            
+            // Play notification sound
+            try {
+                const audio = new Audio('data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU');
+                audio.volume = 0.3;
+                audio.play().catch(() => {});
+            } catch(e) {}
+        });
+
+        // Listen for resolved complaints
+        connection.on("ComplaintResolved", function (data) {
+            showToast(
+                `Complaint #${data.complaintId} Resolved`,
+                `Active queue is now ${data.activeCount}. Total resolved: ${data.resolvedCount}.`,
+                'resolved'
+            );
+            
+            // Update dashboard counts live if visible on page
+            const activeEl = document.getElementById('activeCountBadge');
+            const resolvedEl = document.getElementById('resolvedCountBadge');
+            if (activeEl) activeEl.textContent = data.activeCount;
+            if (resolvedEl) resolvedEl.textContent = data.resolvedCount;
+        });
+
+        // Listen for active count updates
+        connection.on("UpdateActiveCount", function (count) {
+            const activeEl = document.getElementById('activeCountBadge');
+            if (activeEl) {
+                activeEl.textContent = count;
+                
+                activeEl.style.transition = 'transform 0.3s';
+                activeEl.style.transform = 'scale(1.3)';
+                setTimeout(() => activeEl.style.transform = 'scale(1)', 300);
+            }
+        });
+
+        // Start connection
+        connection.start()
+            .then(() => console.log("SignalR connected"))
+            .catch(err => console.error("SignalR connection error:", err));
+    </script>
+    
+    <style>
+        @@keyframes slideIn {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+}
+
 </body>
 </html>

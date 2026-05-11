@@ -1,10 +1,12 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using ITAssetManagement.Data;
 using ITAssetManagement.Models;
 using ITAssetManagement.Areas.Identity.Data;
+using ITAssetManagement.Hubs;
 
 namespace ITAssetManagement.Controllers
 {
@@ -13,15 +15,17 @@ namespace ITAssetManagement.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly UserManager<ITAssetManagementUser> _userManager;
+        private readonly IHubContext<NotificationHub> _hub;
 
         public ComplaintController(ApplicationDbContext context,
-                                    UserManager<ITAssetManagementUser> userManager)
+                                    UserManager<ITAssetManagementUser> userManager,
+                                    IHubContext<NotificationHub> hub)
         {
             _context = context;
             _userManager = userManager;
+            _hub = hub;
         }
 
-        // User raises a new complaint
         [HttpPost]
         [Authorize(Roles = "User")]
         public async Task<IActionResult> Raise(int assetId, string description)
@@ -32,7 +36,6 @@ namespace ITAssetManagement.Controllers
                 return RedirectToAction("Details", "Asset", new { id = assetId });
             }
 
-            // Verify asset exists
             var asset = await _context.Assets.FindAsync(assetId);
             if (asset == null)
             {
@@ -40,7 +43,6 @@ namespace ITAssetManagement.Controllers
                 return RedirectToAction("EmployeePortal", "Home");
             }
 
-            // Get the current user's Emp_Id
             var user = await _userManager.GetUserAsync(User);
             int empIdInt = 0;
             if (user != null && !string.IsNullOrEmpty(user.Emp_Id))
@@ -60,25 +62,47 @@ namespace ITAssetManagement.Controllers
             _context.Complaints.Add(complaint);
             await _context.SaveChangesAsync();
 
-            TempData["ComplaintSuccess"] = $"Complaint #{complaint.ComplaintID} submitted successfully. " +
-                                            "An admin will review it shortly.";
+            // PUSH NOTIFICATION to all connected admins
+            await _hub.Clients.Group("Admins").SendAsync("NewComplaint", new
+            {
+                complaintId = complaint.ComplaintID,
+                assetId = assetId,
+                empName = user?.Emp_Name ?? "Unknown",
+                description = description.Trim().Length > 80
+                    ? description.Trim().Substring(0, 80) + "..."
+                    : description.Trim(),
+                createdAt = complaint.CreatedAt.ToString("dd-MMM HH:mm")
+            });
+
+            // Update active count for all admins
+            var activeCount = await _context.Complaints.CountAsync(c => c.Status == "Pending");
+            await _hub.Clients.Group("Admins").SendAsync("UpdateActiveCount", activeCount);
+
+            TempData["ComplaintSuccess"] = $"Complaint #{complaint.ComplaintID} submitted successfully.";
             return RedirectToAction("Details", "Asset", new { id = assetId });
         }
 
-        // Admin resolves a complaint
         [HttpPost]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Resolve(int id)
         {
             var complaint = await _context.Complaints.FindAsync(id);
-            if (complaint == null)
-            {
-                return NotFound();
-            }
+            if (complaint == null) return NotFound();
 
             complaint.Status = "Resolved";
             complaint.ResolvedAt = DateTime.Now;
             await _context.SaveChangesAsync();
+
+            // PUSH UPDATE to all admins - counts changed
+            var activeCount = await _context.Complaints.CountAsync(c => c.Status == "Pending");
+            var resolvedCount = await _context.Complaints.CountAsync(c => c.Status == "Resolved");
+
+            await _hub.Clients.Group("Admins").SendAsync("ComplaintResolved", new
+            {
+                complaintId = id,
+                activeCount,
+                resolvedCount
+            });
 
             TempData["ResolveSuccess"] = $"Complaint #{id} marked as resolved.";
             return RedirectToAction("ActiveComplaints", "Admin");

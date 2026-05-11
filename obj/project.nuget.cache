@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "06GMgY1nPb0=",
+  "dgSpecHash": "S7edMml/txw=",
   "success": true,
   "projectFilePath": "C:\\Users\\sarma\\source\\repos\\ITAssetManagement\\ITAssetManagement\\ITAssetManagement.csproj",
   "expectedPackageFiles": [
@@ -59,6 +59,7 @@
     "C:\\Users\\sarma\\.nuget\\packages\\microsoft.aspnetcore.identity.entityframeworkcore\\10.0.2\\microsoft.aspnetcore.identity.entityframeworkcore.10.0.2.nupkg.sha512",
     "C:\\Users\\sarma\\.nuget\\packages\\microsoft.aspnetcore.identity.ui\\10.0.2\\microsoft.aspnetcore.identity.ui.10.0.2.nupkg.sha512",
     "C:\\Users\\sarma\\.nuget\\packages\\microsoft.aspnetcore.razor.language\\6.0.24\\microsoft.aspnetcore.razor.language.6.0.24.nupkg.sha512",
+    "C:\\Users\\sarma\\.nuget\\packages\\microsoft.aspnetcore.signalr\\1.2.0\\microsoft.aspnetcore.signalr.1.2.0.nupkg.sha512",
     "C:\\Users\\sarma\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\8.0.0\\microsoft.bcl.asyncinterfaces.8.0.0.nupkg.sha512",
     "C:\\Users\\sarma\\.nuget\\packages\\microsoft.bcl.cryptography\\9.0.4\\microsoft.bcl.cryptography.9.0.4.nupkg.sha512",
     "C:\\Users\\sarma\\.nuget\\packages\\microsoft.build\\17.11.48\\microsoft.build.17.11.48.nupkg.sha512",
@@ -143,6 +144,18 @@
     "C:\\Users\\sarma\\.nuget\\packages\\system.security.cryptography.protecteddata\\9.0.6\\system.security.cryptography.protecteddata.9.0.6.nupkg.sha512"
   ],
   "logs": [
+    {
+      "code": "NU1510",
+      "level": "Warning",
+      "message": "PackageReference Microsoft.AspNetCore.SignalR will not be pruned. Consider removing this package from your dependencies, as it is likely unnecessary.",
+      "projectPath": "C:\\Users\\sarma\\source\\repos\\ITAssetManagement\\ITAssetManagement\\ITAssetManagement.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\sarma\\source\\repos\\ITAssetManagement\\ITAssetManagement\\ITAssetManagement.csproj",
+      "libraryId": "Microsoft.AspNetCore.SignalR",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
     {
       "code": "NU1901",
       "level": "Warning",

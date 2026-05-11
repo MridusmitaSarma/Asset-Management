@@ -39,6 +39,9 @@ builder.Services.Configure<Microsoft.AspNetCore.Identity.IdentityOptions>(option
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
 
+//Notification 
+builder.Services.AddSignalR();
+
 var app = builder.Build();
 
 // ROLE + BOOTSTRAP ADMIN CREATION
@@ -112,6 +115,9 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.MapRazorPages();
+
+//Notification Hub endpoint
+app.MapHub<ITAssetManagement.Hubs.NotificationHub>("/notificationHub");
 
 // Disable public registration - users are created by admin only
 app.MapGet("/Identity/Account/Register", context =>
