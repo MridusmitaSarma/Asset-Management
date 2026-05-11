@@ -44,16 +44,12 @@ namespace ITAssetManagement.Controllers
             }
 
             var user = await _userManager.GetUserAsync(User);
-            int empIdInt = 0;
-            if (user != null && !string.IsNullOrEmpty(user.Emp_Id))
-            {
-                int.TryParse(user.Emp_Id.Replace("EMP", "").Trim(), out empIdInt);
-            }
+            var empId = user?.Emp_Id ?? "Unknown";
 
             var complaint = new Complaint
             {
                 AssetID = assetId,
-                EmpID = empIdInt,
+                EmpID = empId,
                 Description = description.Trim(),
                 Status = "Pending",
                 CreatedAt = DateTime.Now

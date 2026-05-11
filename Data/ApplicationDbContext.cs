@@ -23,12 +23,10 @@ namespace ITAssetManagement.Data
             base.OnModelCreating(builder);
 
             // Asset to Complaint relationship
-          
             builder.Entity<Complaint>()
                 .HasOne(c => c.Asset)
                 .WithMany(a => a.Complaints)
                 .HasForeignKey(c => c.AssetID)
-                .HasPrincipalKey(a => a.Sl_No)
                 .OnDelete(DeleteBehavior.Restrict);
 
             // Ignore unused legacy entities

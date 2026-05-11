@@ -28,9 +28,9 @@ namespace ITAssetManagement.Controllers
             ViewBag.Resolved = await _context.Complaints
                 .CountAsync(c => c.Status == "Resolved");
 
-            // Real-time notifications from the last 5 complaint events
+            // Real-time notifications from the last complaint events
             ViewBag.RecentComplaints = await _context.Complaints
-                .OrderByDescending(c => c.ResolvedAt ?? c.CreatedAt)
+                .OrderByDescending(c => c.CreatedAt)
                 .Take(5)
                 .ToListAsync();
 

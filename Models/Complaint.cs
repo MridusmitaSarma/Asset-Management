@@ -11,19 +11,19 @@ namespace ITAssetManagement.Models
 
         public int AssetID { get; set; }
 
-        public int EmpID { get; set; }
+        [StringLength(50)]
+        public string? EmpID { get; set; }
 
-        [StringLength(1000)]
+        [StringLength(255)]
         public string Description { get; set; } = string.Empty;
 
-        [StringLength(20)]
+        [StringLength(50)]
         public string Status { get; set; } = "Pending";
 
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
         public DateTime? ResolvedAt { get; set; }
 
-        // Navigation - links AssetID to Asset.Sl_No
         [ForeignKey("AssetID")]
         public Asset? Asset { get; set; }
     }
