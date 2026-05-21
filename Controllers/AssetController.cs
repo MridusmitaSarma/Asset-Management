@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using ITAssetManagement.Areas.Identity.Data;
 using Microsoft.EntityFrameworkCore;
 using ITAssetManagement.Data;
 using QRCoder;
@@ -53,16 +55,17 @@ namespace ITAssetManagement.Controllers
             return View("Details", asset);
         }
 
+
+
         // Generates a QR code as PNG image for the given asset
         [AllowAnonymous]
         public IActionResult QR(int id)
         {
-            // Look up the asset to get its PC_ASSET_ID
             var asset = _context.Assets.Find(id);
-            var assetIdentifier = asset?.PC_ASSET_ID ?? id.ToString();
+            if (asset == null) return NotFound();
 
-            // QR encodes PC Asset ID-based URL instead of Sl_No-based
-            var url = $"{Request.Scheme}://{Request.Host}/Asset/DetailsByAssetId?pcAssetId={Uri.EscapeDataString(assetIdentifier)}";
+            // QR encodes the ScanQR URL — this forces logout + employee login flow
+            var url = $"{Request.Scheme}://{Request.Host}/Asset/ScanQR/{id}";
 
             using var qrGenerator = new QRCodeGenerator();
             using var qrCodeData = qrGenerator.CreateQrCode(url, QRCodeGenerator.ECCLevel.Q);
@@ -70,6 +73,21 @@ namespace ITAssetManagement.Controllers
             var qrBytes = qrCode.GetGraphic(20);
 
             return File(qrBytes, "image/png");
+        }
+
+        [AllowAnonymous]
+        public async Task<IActionResult> ScanQR(int id)
+        {
+            // Force logout of any existing session - QR must always require employee login
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                var signInManager = HttpContext.RequestServices
+                    .GetRequiredService<SignInManager<ITAssetManagementUser>>();
+                await signInManager.SignOutAsync();
+            }
+
+            // Redirect to login with returnUrl pointing to the asset details page
+            return Redirect($"/Identity/Account/Login?role=employee&returnUrl=/Asset/Details/{id}");
         }
     }
 }

@@ -9,6 +9,11 @@ C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\ITAssetManagement.pdb
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\Azure.Core.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\Azure.Identity.dll
+C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\ClosedXML.dll
+C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\ClosedXML.Parser.dll
+C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\DocumentFormat.OpenXml.dll
+C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\DocumentFormat.OpenXml.Framework.dll
+C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\ExcelNumberFormat.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\Humanizer.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\Microsoft.AspNetCore.Identity.UI.dll
@@ -70,6 +75,8 @@ C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\NuGet.Protocol.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\NuGet.Versioning.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\QRCoder.dll
+C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\RBush.dll
+C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\SixLabors.Fonts.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\SQLitePCLRaw.batteries_v2.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\SQLitePCLRaw.core.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\SQLitePCLRaw.provider.e_sqlite3.dll
@@ -83,6 +90,7 @@ C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\System.Configuration.ConfigurationManager.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\System.Drawing.Common.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\System.IO.Packaging.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\System.Memory.Data.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\System.Reflection.MetadataLoadContext.dll
 C:\Users\sarma\source\repos\ITAssetManagement\ITAssetManagement\bin\Debug\net10.0\System.Security.Cryptography.ProtectedData.dll

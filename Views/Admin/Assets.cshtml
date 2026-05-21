@@ -1,76 +1,139 @@
 ﻿@model IEnumerable<ITAssetManagement.Models.Asset>
 
+@{
+    ViewData["Title"] = "All Assets";
+    var departments = ViewBag.Departments as List<string>;
+}
+
 <div class="container mt-4">
     <div class="glass-card">
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h3 class="mb-0">All Assets</h3>
-            <span class="text-muted">@ViewBag.ResultCount asset(s) found</span>
+
+            <div class="d-flex gap-2 align-items-center">
+                @if (ViewBag.ResultCount != null)
+                {
+                    <span class="badge bg-primary">@ViewBag.ResultCount asset(s)</span>
+                }
+
+                <a href="/Admin/AddAsset" class="btn btn-custom btn-sm">+ Add New Asset</a>
+
+                <a href="@Url.Action("ExportAssetsToExcel", "Admin",
+                                                 new { department = ViewBag.SelectedDepartment as string })"
+                       class="btn btn-success btn-sm"> Export to Excel
+                </a>
+            </div>
         </div>
 
-        <!-- Search Bar -->
+        @if (TempData["AssetSuccess"] != null)
+        {
+            <div class="alert alert-success">@TempData["AssetSuccess"]</div>
+        }
+        @if (TempData["AssetError"] != null)
+        {
+            <div class="alert alert-danger">@TempData["AssetError"]</div>
+        }
+
+        <!-- Search + Department Filter -->
         <form method="get" asp-action="Assets" class="mb-4">
-            <div class="input-group">
-                <input type="text"
-                       name="searchTerm"
-                       value="@ViewBag.SearchTerm"
-                       class="form-control"
-                       placeholder="Search by Asset ID, Department, Custodian, MAC, SAP ID, Make..." />
-                <button type="submit" class="btn btn-custom">Search</button>
-                @if (!string.IsNullOrEmpty(ViewBag.SearchTerm as string))
-                {
-                    <a href="/Admin/Assets" class="btn btn-outline-secondary">Clear</a>
-                }
+            <div class="row g-2">
+                <div class="col-md-5">
+                    <input type="text" name="searchTerm" value="@ViewBag.SearchTerm"
+                           class="form-control"
+                           placeholder="Search by Asset ID, Department, Custodian, MAC, SAP ID, Make..." />
+                </div>
+                <div class="col-md-3">
+                    <select name="department" class="form-control">
+                        <option value="">All Departments</option>
+                        @if (departments != null)
+                        {
+                            @foreach (var dept in departments)
+                            {
+                                <option value="@dept" selected="@(ViewBag.SelectedDepartment == dept)">@dept</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="col-md-4 d-flex gap-2">
+                    <button type="submit" class="btn btn-custom">Search</button>
+                    @if (!string.IsNullOrEmpty(ViewBag.SearchTerm as string) || !string.IsNullOrEmpty(ViewBag.SelectedDepartment as string))
+                    {
+                        <a href="/Admin/Assets" class="btn btn-outline-secondary">Clear All</a>
+                    }
+                </div>
             </div>
         </form>
 
         @if (!Model.Any())
         {
             <div class="alert alert-info text-center">
-                @if (!string.IsNullOrEmpty(ViewBag.SearchTerm as string))
+                @if (!string.IsNullOrEmpty(ViewBag.SearchTerm as string) || !string.IsNullOrEmpty(ViewBag.SelectedDepartment as string))
                 {
-                    <span>No assets match "<strong>@ViewBag.SearchTerm</strong>". Try a different search term.</span>
+                    <span>No assets match your filters. Try clearing them or use a different search term.</span>
                 }
                 else
                 {
-                    <span>No assets found in the database.</span>
+                    <span>No assets found in the database. <a href="/Admin/AddAsset">Add your first asset</a>.</span>
                 }
             </div>
         }
         else
         {
-            <div class="table-responsive">
-                <table class="table table-hover">
-                    <thead>
-                        <tr>
-                            <th>Sl No</th>
-                            <th>Department</th>
-                            <th>Custodian</th>
-                            <th>PC Asset ID</th>
-                            <th>MAC Address</th>
-                            <th>CPU SAP ID</th>
-                            <th>DOI</th>
-                            <th>Make</th>
-                            <th>Monitor</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var a in Model)
-                        {
-                            <tr>
-                                <td><a href="/Asset/Details/@a.Sl_No">@a.Sl_No</a></td>
-                                <td>@a.DEPT</td>
-                                <td>@a.AssetCustodian</td>
-                                <td>@a.PC_ASSET_ID</td>
-                                <td>@a.MAC_Address</td>
-                                <td>@a.SAP_asset_ID_of_CPU_AIO</td>
-                                <td>@a.DOI</td>
-                                <td>@a.MAKE</td>
-                                <td>@a.MONITOR</td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
+            var grouped = Model.GroupBy(a => a.DEPT ?? "Unassigned").OrderBy(g => g.Key);
+
+            @foreach (var group in grouped)
+            {
+                <div class="mb-4">
+                    <h5 class="fw-bold text-primary mb-2">
+                        @group.Key Department
+                        <span class="badge bg-secondary fw-normal">@group.Count() assets</span>
+                    </h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover table-sm">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Sl No</th>
+                                    <th>PC Asset ID</th>
+                                    <th>Custodian</th>
+                                    <th>MAC Address</th>
+                                    <th>CPU SAP ID</th>
+                                    <th>DOI</th>
+                                    <th>Make</th>
+                                    <th>Monitor</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var a in group)
+                                {
+                                    <tr>
+                                        <td><a href="/Asset/Details/@a.Sl_No">@a.Sl_No</a></td>
+                                        <td><strong>@a.PC_ASSET_ID</strong></td>
+                                        <td>@a.AssetCustodian</td>
+                                        <td><small>@a.MAC_Address</small></td>
+                                        <td><small>@a.SAP_asset_ID_of_CPU_AIO</small></td>
+                                        <td>@a.DOI</td>
+                                        <td>@a.MAKE</td>
+                                        <td>@a.MONITOR</td>
+                                        <td>
+                                            <div class="d-flex gap-1">
+                                                <a href="/Admin/EditAsset/@a.Sl_No" class="btn btn-outline-primary btn-sm">Edit</a>
+                                                <form asp-action="DeleteAsset" method="post" class="d-inline">
+                                                    <input type="hidden" name="id" value="@a.Sl_No" />
+                                                    <button type="submit" class="btn btn-outline-danger btn-sm"
+                                                            onclick="return confirm('Delete asset @a.PC_ASSET_ID? This cannot be undone.');">
+                                                        Delete
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            }
         }
     </div>
 </div>

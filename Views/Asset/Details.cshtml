@@ -32,7 +32,7 @@
         <div class="glass-card mb-4 text-center">
             <h4 class="mb-3">Asset QR Code</h4>
             <img src="/Asset/QR/@Model.Sl_No" alt="Asset QR" style="max-width: 200px; border: 1px solid #ddd; padding: 10px; background: white;" />
-            <p class="text-muted mt-2 small">Print and attach this QR code to the device. Employees can scan to view details and raise complaints.</p>
+           
             <a href="/Asset/QR/@Model.Sl_No" download="Asset_@(Model.Sl_No).png" class="btn btn-outline-primary btn-sm">Download QR</a>
         </div>
     }
@@ -79,7 +79,7 @@
     {
         <div class="glass-card">
             <h4 class="mb-3">Raise a Complaint</h4>
-            
+        
             @if (TempData["ComplaintSuccess"] != null)
             {
                 <div class="alert alert-success">@TempData["ComplaintSuccess"]</div>
@@ -93,8 +93,7 @@
                 <input type="hidden" name="assetId" value="@Model.Sl_No" />
                 <div class="mb-3">
                     <label class="form-label">Describe the issue <span class="text-danger">*</span></label>
-                    <textarea name="description" class="form-control" rows="4" required maxlength="1000"
-                              title="Please describe the issue in detail before submitting"
+                    <textarea name="description" class="form-control" rows="4" required maxlength="255"
                               placeholder="e.g., Battery not charging, screen flickering..."></textarea>
                 </div>
                 <button type="submit" class="btn btn-custom">Submit Complaint</button>

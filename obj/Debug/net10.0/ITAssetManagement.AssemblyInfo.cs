@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ITAssetManagement")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8b6229ac3b6192feae0f778a4e22a99be621f5ae")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+38a5b156bf20436946adac7a0af710a2858de2c4")]
 [assembly: System.Reflection.AssemblyProductAttribute("ITAssetManagement")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ITAssetManagement")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

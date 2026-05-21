@@ -1,0 +1,83 @@
+﻿@{
+    ViewData["Title"] = "Add New Asset";
+}
+
+<div class="container mt-4">
+    <div class="glass-card col-md-8 mx-auto">
+        <h3 class="mb-3">Add New Asset</h3>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">@ViewBag.Error</div>
+        }
+
+        <form method="post" asp-action="AddAsset">
+            <h5 class="text-primary mt-3 mb-2">Basic Information</h5>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Department <span class="text-danger">*</span></label>
+                    <input name="dept" class="form-control" required placeholder="e.g., Telecom, IT, Finance" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Asset Custodian</label>
+                    <input name="assetCustodian" class="form-control" placeholder="Person responsible" />
+                </div>
+            </div>
+
+            <h5 class="text-primary mt-4 mb-2">CPU / System Details</h5>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">PC Asset ID <span class="text-danger">*</span></label>
+                    <input name="pcAssetId" class="form-control" required placeholder="Primary asset tag" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">PC Asset ID 2</label>
+                    <input name="pcAssetId2" class="form-control" placeholder="Secondary ID" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">MAC Address</label>
+                    <input name="macAddress" class="form-control" placeholder="00:1A:2B:3C:4D:5E" />
+                </div>
+            </div>
+            <div class="row g-3 mt-1">
+                <div class="col-md-4">
+                    <label class="form-label">SAP Asset ID (CPU)</label>
+                    <input name="sapAssetIdCpu" class="form-control" placeholder="SAP reference" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Date of Issue</label>
+                    <input name="doi" class="form-control" placeholder="e.g., 01-Jan-2024" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Make / Model</label>
+                    <input name="make" class="form-control" placeholder="e.g., Dell, HP" />
+                </div>
+            </div>
+
+            <h5 class="text-primary mt-4 mb-2">Monitor Details</h5>
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label">Monitor</label>
+                    <input name="monitor" class="form-control" placeholder="Monitor ID" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">SAP ID (Monitor)</label>
+                    <input name="sapAssetIdMonitor" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Monitor DOI</label>
+                    <input name="doi2" type="date" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Monitor Make</label>
+                    <input name="make2" class="form-control" placeholder="e.g., LG, Samsung" />
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-custom">Add Asset</button>
+                <a href="/Admin/Assets" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

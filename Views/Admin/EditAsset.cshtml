@@ -1,0 +1,82 @@
+﻿@model ITAssetManagement.Models.Asset
+
+@{
+    ViewData["Title"] = "Edit Asset";
+}
+
+<div class="container mt-4">
+    <div class="glass-card col-md-8 mx-auto">
+        <h3 class="mb-3">Edit Asset — @Model.PC_ASSET_ID</h3>
+
+        <form method="post" asp-action="EditAsset">
+            <input type="hidden" name="id" value="@Model.Sl_No" />
+
+            <h5 class="text-primary mt-3 mb-2">Basic Information</h5>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Department</label>
+                    <input name="dept" class="form-control" value="@Model.DEPT" required />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Asset Custodian</label>
+                    <input name="assetCustodian" class="form-control" value="@Model.AssetCustodian" />
+                </div>
+            </div>
+
+            <h5 class="text-primary mt-4 mb-2">CPU / System Details</h5>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">PC Asset ID</label>
+                    <input name="pcAssetId" class="form-control" value="@Model.PC_ASSET_ID" required />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">PC Asset ID 2</label>
+                    <input name="pcAssetId2" class="form-control" value="@Model.PC_ASSET_ID2" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">MAC Address</label>
+                    <input name="macAddress" class="form-control" value="@Model.MAC_Address" />
+                </div>
+            </div>
+            <div class="row g-3 mt-1">
+                <div class="col-md-4">
+                    <label class="form-label">SAP Asset ID (CPU)</label>
+                    <input name="sapAssetIdCpu" class="form-control" value="@Model.SAP_asset_ID_of_CPU_AIO" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Date of Issue</label>
+                    <input name="doi" class="form-control" value="@Model.DOI" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Make / Model</label>
+                    <input name="make" class="form-control" value="@Model.MAKE" />
+                </div>
+            </div>
+
+            <h5 class="text-primary mt-4 mb-2">Monitor Details</h5>
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label">Monitor</label>
+                    <input name="monitor" class="form-control" value="@Model.MONITOR" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">SAP ID (Monitor)</label>
+                    <input name="sapAssetIdMonitor" class="form-control" value="@Model.SAP_asset_ID_of_Monitor" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Monitor DOI</label>
+                    <input name="doi2" type="date" class="form-control" value="@Model.DOI2?.ToString("yyyy-MM-dd")" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Monitor Make</label>
+                    <input name="make2" class="form-control" value="@Model.MAKE2" />
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-custom">Save Changes</button>
+                <a href="/Admin/Assets" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

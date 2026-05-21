@@ -4,39 +4,54 @@
 @{
     ViewData["Title"] = "Login";
     Layout = null;
+    var role = HttpContext.Request.Query["role"].ToString();
+    var isAdmin = role == "admin";
+    var heading = isAdmin ? "Admin Login" : "Employee Login";
+    var accent = isAdmin ? "#2563EB" : "#10B981";
+    var emailField = isAdmin ? "admin-email" : "employee-email";
 }
 
-<!DOCTYPE html>
+<!DOCTYPE html>    
 <html>
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Login - IT Asset Management</title>
+    <title>@heading - IT Asset Management</title>
     <link href="~/css/site.css" rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
 </head>
 <body>
-    <div class="container" style="max-width: 450px; margin-top: 8vh;">
+    <div class="container" style="max-width: 420px; margin-top: 8vh;">
         <div class="glass-card">
             <div class="text-center mb-4">
-                <h2 class="fw-bold">IT Asset Management</h2>
-                <p class="text-muted small">Sign in to continue</p>
+                <div style="width:50px; height:50px; border-radius:50%; background:@accent; margin:0 auto 12px; display:flex; align-items:center; justify-content:center;">
+                    <span style="color:white; font-size:22px;">@(isAdmin ? "A" : "E")</span>
+                </div>
+                <h3 class="fw-bold">@heading</h3>
+                <p class="text-muted small">IT Asset Management System</p>
             </div>
 
-            <form id="account" method="post">
-                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert" style="display:@(ViewData.ModelState.IsValid ? "none" : "block")"></div>
+            <form id="account" method="post" asp-route-returnUrl="@Model.ReturnUrl" autocomplete="off">
+                <input type="hidden" name="role" value="@role" />
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"
+                     style="display:@(ViewData.ModelState.IsValid ? "none" : "block")"></div>
 
                 <div class="mb-3">
                     <label asp-for="Input.Email" class="form-label">Email</label>
-                    <input asp-for="Input.Email" class="form-control" autocomplete="username" placeholder="name@powergrid.in" />
+                    <input asp-for="Input.Email" class="form-control"
+                           name="Input.Email" id="@emailField"
+                           autocomplete="@(isAdmin ? "admin-email" : "employee-email")"
+                           placeholder="@(isAdmin ? "admin@powergrid.in" : "name@powergrid.in")" />
                     <span asp-validation-for="Input.Email" class="text-danger small"></span>
                 </div>
 
                 <div class="mb-3">
                     <label asp-for="Input.Password" class="form-label">Password</label>
                     <div class="input-group">
-                        <input asp-for="Input.Password" id="passwordField" class="form-control" autocomplete="current-password" placeholder="Enter your password" />
+                        <input asp-for="Input.Password" id="passwordField" class="form-control"
+                               autocomplete="@(isAdmin ? "admin-password" : "employee-password")"
+                               placeholder="Enter your password" />
                         <button class="btn btn-outline-secondary" type="button" id="togglePassword" tabindex="-1">
-                            👁
+                            Show
                         </button>
                     </div>
                     <span asp-validation-for="Input.Password" class="text-danger small"></span>
@@ -47,15 +62,15 @@
                         <input class="form-check-input" asp-for="Input.RememberMe" />
                         <label class="form-check-label" asp-for="Input.RememberMe">Remember me</label>
                     </div>
-                    <a id="forgot-password" asp-page="./ForgotPassword" class="small">Forgot password?</a>
                 </div>
 
-                <button type="submit" class="btn btn-custom w-100">Sign In</button>
+                <button type="submit" class="btn w-100" style="background:@accent; color:white; font-weight:600;">
+                    Sign In
+                </button>
 
                 <hr class="my-4" />
-
                 <div class="text-center">
-                    <a href="/" class="small text-muted">← Back to Home</a>
+                    <a href="/" class="small text-muted">Back to Home</a>
                 </div>
             </form>
         </div>
@@ -66,16 +81,14 @@
                 const pwd = document.getElementById('passwordField');
                 if (pwd.type === 'password') {
                     pwd.type = 'text';
-                    this.textContent = '🙈';
+                    this.textContent = 'Hide';
                 } else {
                     pwd.type = 'password';
-                    this.textContent = '👁';
+                    this.textContent = 'Show';
                 }
             });
     </script>
 
-    @section Scripts {
-        <partial name="_ValidationScriptsPartial" />
-    }
+    <partial name="_ValidationScriptsPartial" />
 </body>
 </html>
